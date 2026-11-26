@@ -1,0 +1,44 @@
+{
+  "name": "veyleaf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A quieter place for things worth reading.",
+  "main": "dist/electron/main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run build:service && node scripts/dev.mjs",
+    "start": "npm run build && electron .",
+    "build:service": "cd services/local && go build -o ../../dist/veyleaf-service ./cmd/veyleaf",
+    "build:desktop": "node scripts/build-electron.mjs && vite build",
+    "build": "npm run check && npm run build:service && npm run build:desktop",
+    "check": "tsc --noEmit",
+    "format:check": "prettier --check apps contracts tests scripts vite.config.ts tsconfig.json package.json",
+    "test": "cd services/local && go test -race ./...",
+    "test:ui": "tsx --test tests/*.test.ts",
+    "test:real": "npm run build:service && node scripts/smoke.mjs",
+    "check:sources": "cd services/local && go run ./cmd/checkfeeds"
+  },
+  "dependencies": {
+    "dompurify": "3.4.15",
+    "lucide-react": "1.42.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "electron": "44.2.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^27.0.0",
+    "prettier": "^3.9.6",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  }
+}
